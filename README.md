@@ -2,12 +2,26 @@
 
 A small compatibility patch for **Better GH3** users whose Wii Guitar Hero guitar is connected through **WiitarThing 2.7** and is exposed to Windows as an Xbox 360-compatible XInput gamepad.
 
+## What problem does this fix?
+
+The issue this project addresses is incorrect guitar input recognition in Better GH3 when using the tested WiitarThing setup. The symptoms included:
+
+- Pressing the **green fret** registered as the **orange fret**.
+- Pressing the **orange fret** registered as the **red fret**.
+- Pressing either the **green or orange fret also triggered a strum input**, causing unintended strumming during gameplay.
+
+The guitar and WiitarThing were functioning correctly outside Better GH3. The problem was specific to how the game setup identified and interpreted the virtual controller.
+
+## What does the fix do?
+
 This project modifies [xinputemu](https://github.com/sanjay900/xinputemu), based on its **v1.9** source, to recognise the XInput device ID reported by the tested WiitarThing setup:
 
 - Vendor ID: `045e`
 - Product ID: `028e`
 
 The existing xinputemu WiitarThing special case checked a different ID (`1430:4734`). This patch adds `045e:028e` to that same subtype override, so xinputemu reports the proxied controller as an alternate Guitar Hero guitar.
+
+**The fix changes controller subtype recognition; it does not remap individual buttons or axes.**
 
 ## Tested configuration
 
@@ -23,11 +37,9 @@ The maintainer verified all five frets, up/down strumming and whammy during song
 
 ## Installation
 
-A ready-to-use binary release will be published under [GitHub Releases](../../releases) once the compiled files have been added and checked.
+Download the ready-to-use ZIP from the [v1.0.0 GitHub Release](../../releases/tag/v1.0.0).
 
-When a release is available:
-
-1. Close Better GH3.
+1. Close Better GH3 and WiitarThing.
 2. Open the Better GH3 game folder (the folder containing `GH3.exe`).
 3. Back up the existing `xinput1_3.dll` and `xinput9_1_0.dll`.
 4. Extract the two replacement DLLs from the release ZIP into that folder, allowing replacement.
@@ -62,7 +74,6 @@ Upstream source version: **v1.9**.
 The upstream project is distributed under the GNU Lesser General Public License v3 with additional permissions. The upstream `LICENSE` text is retained here as `LICENSE`, and the GNU GPL v3 text is included as `COPYING`. See both files for the applicable terms. The source patch is provided so users can inspect and reproduce the modification.
 
 This repository is an independent community compatibility patch and is not affiliated with or endorsed by the Better GH3, WiitarThing, or xinputemu maintainers.
-
 
 ## Source files and integrity
 
