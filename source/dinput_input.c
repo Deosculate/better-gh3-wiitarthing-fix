@@ -3843,7 +3843,8 @@ static void dinput_start(void)
                         TRACE("Found clipper / rb4instrumentmapper, proxying as GH guitar!\n");
                         controllers[dinput.mapped].caps.subtype = XINPUT_DEVSUBTYPE_GUITAR_ALTERNATE;
                     }
-                    if ((caps2.VendorId == 0x1430 && caps2.ProductId == 0x4734) || (caps2.VendorId == 0x045e && caps2.ProductId == 0x028e))
+                    if ((caps2.VendorId == 0x1430 && caps2.ProductId == 0x4734) ||
+                        (caps2.VendorId == 0x045e && caps2.ProductId == 0x028e))
                     {
                         TRACE("Found wiitarthing, proxying as GH guitar!\n");
                         controllers[dinput.mapped].caps.subtype = XINPUT_DEVSUBTYPE_GUITAR_ALTERNATE;
