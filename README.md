@@ -16,7 +16,6 @@ The fix was confirmed working by the maintainer on:
 - Better GH3 full package v1.1 (32-bit game)
 - WiitarThing v2.7
 - Wii Guitar Hero World Tour guitar connected over Bluetooth through WiitarThing
-- Windows 11
 
 The maintainer verified all five frets, up/down strumming and whammy during songs.
 
