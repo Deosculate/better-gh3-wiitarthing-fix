@@ -62,3 +62,15 @@ Upstream source version: **v1.9**.
 The upstream project is distributed under the GNU Lesser General Public License v3 with additional permissions. The upstream `LICENSE` text is retained here as `LICENSE`, and the GNU GPL v3 text is included as `COPYING`. See both files for the applicable terms. The source patch is provided so users can inspect and reproduce the modification.
 
 This repository is an independent community compatibility patch and is not affiliated with or endorsed by the Better GH3, WiitarThing, or xinputemu maintainers.
+
+
+## Source files and integrity
+
+A full modified copy of the upstream v1.9 input source is also included at [`source/dinput_input.c`](source/dinput_input.c). The minimal, reviewable change is in [`patches/wiitarthing-045e-028e.patch`](patches/wiitarthing-045e-028e.patch).
+
+SHA-256 checksums for the v1.0 release binaries:
+
+- `xinput1_3.dll`: `f02db3ca3d08fe80a5b25be79d988d7ce4013330283f50a4e025d2b7ad508c6c`
+- `xinput9_1_0.dll`: `6f8e8020a4a608e438117ffd1bbc9bb412dd2460897a668d36ddcdd531dacb1d`
+
+The release binaries are 32-bit x86 DLLs. The `LICENSE` and `COPYING` files accompany the source and document the upstream licence terms.
